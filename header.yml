@@ -1,14 +1,13 @@
 site:
-  title: Flagodna Roadmap
-  kicker: flagodna / projects
+  title: FlagoDNA Roadmap
   intro: >-
-    What we're building across the Flagodna ecosystem, grouped by when it
-    ships: now, next, and later.
+    See what we're building now, what we plan to work on next, and the
+    ideas we're exploring for later.
 
 nav:
   brand:
-    label: FlagoDNA Roadmap
-    href: https://flagodna.com/roadmap
+    label: FlagoDNA
+    href: https://flagodna.com/
     logo: https://cdn.flagodna.com/favicon/flagodna/favicon-96x96.png
   links:
     - label: Home

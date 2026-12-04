@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{TITLE}}</title>
     <meta name="description" content="{{INTRO}}" />
-    <meta name="theme-color" content="#000503" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#faf9f7" />
+    <meta name="color-scheme" content="light" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -24,35 +24,47 @@
       href="https://cdn.flagodna.com/favicon/flagodna/apple-touch-icon.png"
     />
 
+    <link rel="canonical" href="https://flagodna.com/roadmap/" />
     <script type="application/ld+json">
       {{JSONLD}}
     </script>
-    <link
-      rel="stylesheet"
-      href="https://flagodna-developer.github.io/roadmap/style.css"
-    />
+    <style>{{STYLES}}</style>
   </head>
   <body>
-    <header class="topbar">{{TOPBAR}}</header>
+    <a class="skip" href="#main">Skip to content</a>
+    {{TOPBAR}}
 
-    <div class="frame">
-      <header class="mast">
-        <h1>{{TITLE}}</h1>
-        <p class="intro">{{INTRO}}</p>
-      </header>
+    <main id="main" tabindex="-1">
+      <section class="mast" aria-labelledby="roadmap-title">
+        <div class="frame mast-inner">
+          <h1 id="roadmap-title">{{TITLE}}</h1>
+          <p class="intro">{{INTRO}}</p>
+          <nav class="lane-nav" aria-label="Roadmap sections">{{LANE_NAV}}</nav>
+        </div>
+      </section>
 
-      <main class="board">{{COLUMNS}}</main>
+      <div class="frame board">{{COLUMNS}}</div>
+    </main>
 
-      <footer class="colophon">
-        <div class="colophon-row"><span>updated {{STAMP}}</span></div>
-        <p class="signoff">
-          <b>FlagoDNA Developer Labs</b>
-          <span class="sep">·</span>
-          <a href="https://flagodna.com/founder-story/#mlampah-ing-tresno"
-            >Mlampah Ing Tresno ❤️</a
-          >
-        </p>
-      </footer>
-    </div>
+    <footer class="colophon">
+      <div class="frame colophon-row">
+        <a href="https://flagodna.com/">FlagoDNA</a>
+        <a href="https://flagodna.com/founder-story/#mlampah-ing-tresno">Mlampah Ing Tresno</a>
+      </div>
+    </footer>
+    <script>
+      if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            entry.target.classList.add("is-revealed");
+          }
+        });
+        document.querySelectorAll(".card").forEach((card) => {
+          if (card.getBoundingClientRect().top >= innerHeight) observer.observe(card);
+        });
+      }
+    </script>
   </body>
 </html>

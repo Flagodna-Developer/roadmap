@@ -109,10 +109,10 @@ function renderColumn(key, column) {
   const items = (column.items || []).map(renderItem).join("\n");
   const empty = items ? "" : `<p class="empty">Nothing listed yet.</p>`;
 
-  return `<section class="column" data-lane="${escapeHtml(key)}">
+  return `<section class="column" id="${escapeHtml(key)}" data-lane="${escapeHtml(key)}" aria-labelledby="heading-${escapeHtml(key)}">
     <header class="column-head">
       <p class="hint">${escapeHtml(column.hint || "")}</p>
-      <h2>${escapeHtml(column.label || key)}</h2>
+      <h2 id="heading-${escapeHtml(key)}">${escapeHtml(column.label || key)}</h2>
     </header>
     <div class="stack">
       ${items}${empty}
@@ -120,9 +120,6 @@ function renderColumn(key, column) {
   </section>`;
 }
 
-function stamp() {
-  return new Date().toISOString().slice(0, 10);
-}
 function generateJsonLd() {
   const items = [];
 
@@ -183,19 +180,24 @@ function generate() {
     .map(([key, column]) => renderColumn(key, column || {}))
     .join("\n");
 
+  const laneNav = Object.entries(ROADMAP)
+    .map(([key, column]) => `<a href="#${escapeHtml(key)}">${escapeHtml(column?.label || key)}</a>`)
+    .join("\n");
+
   const html = template
     .replaceAll("{{TITLE}}", escapeHtml(SITE.title))
     .replaceAll("{{JSONLD}}", generateJsonLd())
-    .replaceAll("{{KICKER}}", escapeHtml(SITE.kicker || ""))
     .replaceAll("{{INTRO}}", escapeHtml(SITE.intro))
     .replaceAll("{{TOPBAR}}", renderTopbar(NAV))
     .replaceAll("{{STYLES}}", css)
-    .replaceAll("{{STAMP}}", stamp())
+    .replaceAll("{{LANE_NAV}}", laneNav)
     .replaceAll("{{COLUMNS}}", columns);
 
-  // Write directly to root
+  fs.mkdirSync(DIST, { recursive: true });
+  fs.cpSync(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "index.html"), html);
-  console.log("wrote index.html");
+  fs.writeFileSync(path.join(DIST, "index.html"), html);
+  console.log("wrote index.html and dist/index.html");
 }
 
 generate();

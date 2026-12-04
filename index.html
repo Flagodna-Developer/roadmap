@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Flagodna Roadmap</title>
-    <meta name="description" content="What we're building across the Flagodna ecosystem, grouped by when it ships: now, next, and later." />
-    <meta name="theme-color" content="#000503" />
-    <meta name="color-scheme" content="dark" />
+    <title>FlagoDNA Roadmap</title>
+    <meta name="description" content="See what we're building now, what we plan to work on next, and the ideas we're exploring for later." />
+    <meta name="theme-color" content="#faf9f7" />
+    <meta name="color-scheme" content="light" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -24,14 +24,15 @@
       href="https://cdn.flagodna.com/favicon/flagodna/apple-touch-icon.png"
     />
 
+    <link rel="canonical" href="https://flagodna.com/roadmap/" />
     <script type="application/ld+json">
       {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "@id": "https://flagodna.com/roadmap/#webpage",
   "url": "https://flagodna.com/roadmap/",
-  "name": "Flagodna Roadmap",
-  "description": "What we're building across the Flagodna ecosystem, grouped by when it ships: now, next, and later.",
+  "name": "FlagoDNA Roadmap",
+  "description": "See what we're building now, what we plan to work on next, and the ideas we're exploring for later.",
   "isPartOf": {
     "@id": "https://flagodna.com/#website"
   },
@@ -93,34 +94,163 @@
   }
 }
     </script>
-    <link
-      rel="stylesheet"
-      href="https://flagodna-developer.github.io/roadmap/style.css"
-    />
+    <style>@font-face {
+  font-family: Manrope;
+  src: url("./assets/fonts/manrope.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/fonts/instrument.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #faf9f7;
+  --ink: #211b2b;
+  --muted: #5f566a;
+  --plum: #5b4070;
+  --line: #e1dce5;
+  --serif: "Instrument Serif", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 1rem/1.65 Manrope, system-ui, sans-serif;
+}
+a { color: inherit; text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid #8755a9; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+.frame, .topbar-inner { width: min(1184px, 100% - 48px); margin-inline: auto; }
+.skip {
+  position: fixed;
+  z-index: 5;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: white;
+}
+.skip:not(:focus) { clip-path: inset(50%); }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.topbar-inner, .colophon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.topbar-inner { min-height: 68px; }
+.topbar-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.brand, .nav-link { text-decoration: none; font-weight: 800; }
+.nav-link:hover, .colophon a:hover { color: var(--plum); text-decoration: underline; }
+.brand { display: inline-flex; gap: .65rem; align-items: center; font-size: 1.2rem; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.mast {
+  background: linear-gradient(126deg, #f8eff4, #f4e5ec 60%, #efe7f1);
+  border-bottom: 1px solid var(--line);
+}
+.mast-inner { padding-block: clamp(3rem, 8vw, 6.4rem); }
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1;
+}
+h1 { font-size: clamp(3.45rem, 8vw, 7rem); text-wrap: balance; }
+.intro { max-width: 49ch; margin-top: 1rem; color: var(--muted); font-size: 1.12rem; }
+.lane-nav { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+.lane-nav a {
+  padding: .45rem .9rem;
+  border: 1px solid #c9bfce;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+}
+.lane-nav a:hover { background: #fff8fc; border-color: var(--plum); }
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.3rem);
+  padding-block: clamp(2.6rem, 6vw, 5rem);
+}
+.column { scroll-margin-top: 92px; min-width: 0; }
+.column-head { border-top: 2px solid #bfa7c8; padding-top: 1rem; margin-bottom: 1rem; }
+.column[data-lane="now"] .column-head { border-color: var(--plum); }
+.column-head h2 { font-size: clamp(2.5rem, 4vw, 3.8rem); }
+.hint { margin-bottom: .45rem; color: var(--muted); font-size: .88rem; font-weight: 700; }
+.stack { display: grid; gap: .75rem; }
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.card h3 { margin-top: .25rem; font-size: 1.16rem; line-height: 1.35; }
+.tag { color: var(--plum); font-size: .87rem; font-weight: 800; text-transform: capitalize; }
+.note, .empty { margin-top: .6rem; color: var(--muted); overflow-wrap: anywhere; }
+.note-link { color: var(--plum); }
+.colophon { background: #f3eff3; border-top: 1px solid var(--line); }
+.colophon-row { min-height: 76px; padding-block: 1rem; color: var(--muted); font-size: .9rem; }
+.colophon a { text-decoration: none; }
+.colophon a:first-child { font-weight: 800; color: var(--ink); }
+
+@media (max-width: 720px) {
+  .board { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 420px) {
+  .frame, .topbar-inner { width: calc(100% - 32px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .is-revealed { animation: reveal 440ms cubic-bezier(.22, .65, .35, 1); }
+}
+@keyframes reveal {
+  from { opacity: .55; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
   </head>
   <body>
-    <header class="topbar"><header class="topbar">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="https://flagodna.com/roadmap">
+        <a class="brand" href="https://flagodna.com/">
           <img src="https://cdn.flagodna.com/favicon/flagodna/favicon-96x96.png" alt="" width="24" height="24" />
-          <span>FlagoDNA Roadmap</span>
+          <span>FlagoDNA</span>
         </a>
         <nav class="topbar-links" aria-label="Site">
           <a class="nav-link" href="https://flagodna.com">Home</a>
         </nav>
       </div>
-    </header></header>
+    </header>
 
-    <div class="frame">
-      <header class="mast">
-        <h1>Flagodna Roadmap</h1>
-        <p class="intro">What we're building across the Flagodna ecosystem, grouped by when it ships: now, next, and later.</p>
-      </header>
+    <main id="main" tabindex="-1">
+      <section class="mast" aria-labelledby="roadmap-title">
+        <div class="frame mast-inner">
+          <h1 id="roadmap-title">FlagoDNA Roadmap</h1>
+          <p class="intro">See what we're building now, what we plan to work on next, and the ideas we're exploring for later.</p>
+          <nav class="lane-nav" aria-label="Roadmap sections"><a href="#now">Now</a>
+<a href="#next">Next</a>
+<a href="#later">Later</a></nav>
+        </div>
+      </section>
 
-      <main class="board"><section class="column" data-lane="now">
+      <div class="frame board"><section class="column" id="now" data-lane="now" aria-labelledby="heading-now">
     <header class="column-head">
       <p class="hint">active focus · development</p>
-      <h2>Now</h2>
+      <h2 id="heading-now">Now</h2>
     </header>
     <div class="stack">
       <article class="card">
@@ -130,10 +260,10 @@
   </article>
     </div>
   </section>
-<section class="column" data-lane="next">
+<section class="column" id="next" data-lane="next" aria-labelledby="heading-next">
     <header class="column-head">
       <p class="hint">planned · upcoming focus</p>
-      <h2>Next</h2>
+      <h2 id="heading-next">Next</h2>
     </header>
     <div class="stack">
       <article class="card">
@@ -143,10 +273,10 @@
   </article>
     </div>
   </section>
-<section class="column" data-lane="later">
+<section class="column" id="later" data-lane="later" aria-labelledby="heading-later">
     <header class="column-head">
       <p class="hint">future ideas · when ready</p>
-      <h2>Later</h2>
+      <h2 id="heading-later">Later</h2>
     </header>
     <div class="stack">
       <article class="card">
@@ -155,18 +285,28 @@
     <p class="note">Exploring future software ideas within the FlagoDNA ecosystem.</p>
   </article>
     </div>
-  </section></main>
+  </section></div>
+    </main>
 
-      <footer class="colophon">
-        <div class="colophon-row"><span>updated 2026-11-18</span></div>
-        <p class="signoff">
-          <b>FlagoDNA Developer Labs</b>
-          <span class="sep">·</span>
-          <a href="https://flagodna.com/founder-story/#mlampah-ing-tresno"
-            >Mlampah Ing Tresno ❤️</a
-          >
-        </p>
-      </footer>
-    </div>
+    <footer class="colophon">
+      <div class="frame colophon-row">
+        <a href="https://flagodna.com/">FlagoDNA</a>
+        <a href="https://flagodna.com/founder-story/#mlampah-ing-tresno">Mlampah Ing Tresno</a>
+      </div>
+    </footer>
+    <script>
+      if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            entry.target.classList.add("is-revealed");
+          }
+        });
+        document.querySelectorAll(".card").forEach((card) => {
+          if (card.getBoundingClientRect().top >= innerHeight) observer.observe(card);
+        });
+      }
+    </script>
   </body>
 </html>
