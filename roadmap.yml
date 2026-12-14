@@ -1,23 +1,27 @@
 now:
   label: Now
-  hint: "active focus · development"
+  hint: "active focus · improvements"
   items:
-    - project: muslim-launcher
-      title: Muslim Launcher Beta 1
-      note: "Building a privacy-focused Android launcher designed to bring Muslim daily life into a more intentional digital environment."
+    - project: flagodna
+      title: Existing Product Improvements
+      note: "Improving existing applications across the FlagoDNA ecosystem, with a focus on reliability, usability, and long-term maintainability."
 
 next:
   label: Next
   hint: "planned · upcoming focus"
   items:
-    - project: tiketea
-      title: Tiketea Beta 2
-      note: "Building the dedicated ticketing experience with a Next.js frontend and Go API."
+    - project: flagodna
+      title: Product Evolution
+      note: "Evaluating existing products, exploring meaningful improvements, and identifying the next development priorities."
 
 later:
   label: Later
   hint: "future ideas · when ready"
   items:
+    - project: tiketea
+      title: Tiketea Beta 2
+      note: "Building the dedicated ticketing experience with a Next.js frontend and Go API."
+
     - project: flagodna
       title: More privacy-first tools
       note: "Exploring future software ideas within the FlagoDNA ecosystem."
